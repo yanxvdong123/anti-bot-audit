@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Bot Audit - Is Your Website Protected Against Bots?</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="terminal-badge">// Security Assessment Tool</div>
+            <h1>Is Your Website Protected Against Bots?</h1>
+            <p class="subheadline">Most companies don't know how easy it is to scrape their data — until it happens.</p>
+            <a href="#scan-form" class="cta-button">Get My Free Bot Scan</a>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">1</div>
+                    <div class="step-number">01</div>
+                    <h3>Submit Your URL</h3>
+                    <p>Enter the website you want audited</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">2</div>
+                    <div class="step-number">02</div>
+                    <h3>We Run the Attack</h3>
+                    <p>Using real browser automation + proxy rotation, the same techniques hackers use</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">3</div>
+                    <div class="step-number">03</div>
+                    <h3>Get Your Report</h3>
+                    <p>Receive a prioritized vulnerability report with fix recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Test Section -->
+    <section class="what-we-test">
+        <div class="container">
+            <h2>What We Test</h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <span class="check-icon">&#10003;</span>
+                    <span>Cloudflare / WAF detection and bypass</span>
+                </div>
+                <div class="test-item">
+                    <span class="check-icon">&#10003;</span>
+                    <span>reCAPTCHA / hCaptcha effectiveness</span>
+                </div>
+                <div class="test-item">
+                    <span class="check-icon">&#10003;</span>
+                    <span>JavaScript challenge resilience</span>
+                </div>
+                <div class="test-item">
+                    <span class="check-icon">&#10003;</span>
+                    <span>Session/Cookie fingerprinting</span>
+                </div>
+                <div class="test-item">
+                    <span class="check-icon">&#10003;</span>
+                    <span>Rate limiting effectiveness</span>
+                </div>
+                <div class="test-item">
+                    <span class="check-icon">&#10003;</span>
+                    <span>Headers and request signature analysis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Pricing</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Free Scan</div>
+                    <div class="plan-price">$0</div>
+                    <p class="plan-desc">Get a basic pass/fail verdict on your site's bot protection</p>
+                    <a href="#scan-form" class="plan-button">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-name">Full Audit</div>
+                    <div class="plan-price">$299</div>
+                    <p class="plan-desc">Complete anti-bot audit with prioritized report + remediation guide</p>
+                    <a href="#scan-form" class="plan-button">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-price">$999<span class="period">/mo</span></div>
+                    <p class="plan-desc">Monthly monitoring + API access + SLA</p>
+                    <a href="#contact" class="plan-button">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scan Form Section -->
+    <section id="scan-form" class="scan-form">
+        <div class="container">
+            <h2>Free Bot Scan</h2>
+            <form class="form-box">
+                <input type="url" placeholder="https://yourwebsite.com" required>
+                <button type="submit">Start Scan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study">
+        <div class="container">
+            <h2>Real Attack Results</h2>
+            <div class="case-grid">
+                <div class="case-card fail">
+                    <div class="case-status">⚠ Detected</div>
+                    <h3>Fiverr.com</h3>
+                    <div class="case-detail">PerimeterX Press & Hold Challenge</div>
+                    <p>Our browser automation triggered PerimeterX's human verification. This means Fiverr's anti-bot successfully detected automated access — but also that legitimate users face friction.</p>
+                    <div class="case-score">Protection Level: <strong>Strong</strong></div>
+                </div>
+                <div class="case-card pass">
+                    <div class="case-status">✓ Passed</div>
+                    <h3>eBay.com</h3>
+                    <div class="case-detail">No WAF Detected</div>
+                    <p>Full page content accessible with standard browser fingerprints. Product listings, prices, seller data — all extractable without challenge.</p>
+                    <div class="case-score">Protection Level: <strong>None</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2>FAQ</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>How does the free scan work?</h3>
+                    <p>Enter your URL and we'll run a basic test. You'll get a high-level assessment within minutes.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is this legal?</h3>
+                    <p>Yes. We only test sites you own or have permission to audit. This is a standard security practice.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How long does a full audit take?</h3>
+                    <p>Most audits complete within 5 business days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <p class="powered-by">Powered by <a href="https://xcrawl.com" target="_blank">XCrawl</a></p>
+        </div>
+    </footer>
+</body>
+</html>
