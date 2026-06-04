@@ -1,6 +1,5 @@
 # Anti-Bot Audit - XCrawl Security Service
 
-## Concept & Vision
 **"Your website's first line of defense, tested."**
 
 We audit your site the same way hackers do — with real browser automation, proxy rotation, and evasion techniques. You get a prioritized report of vulnerabilities + fix recommendations from an attacker perspective.
@@ -68,13 +67,27 @@ Post in:
 
 ## Tech Stack
 - Landing page: Static HTML/CSS/JS (xcrawl.com domain)
-- Scan engine: XCrawl existing actor (already does anti-bot bypass)
-- Report generation: Python script + PDF
-- Email: Simple SMTP or Gmail API
+- Backend: Express.js + SQLite (better-sqlite3)
+- Scan engine: XCrawl REST API (xcrawl-api-server-production.up.railway.app)
+- Report generation: HTML template (print-to-PDF ready)
+- Email: Simple SMTP or Gmail API (pending)
+
+## Setup
+
+```bash
+cd projects/anti-bot-audit
+npm install
+cp .env.example .env   # add your XCrawl API key
+npm start
+```
+
+See [RUN.md](RUN.md) for full API documentation.
 
 ## Next Steps
 1. ✅ Create landing page HTML
-2. Build simple URL submission form
-3. Wire to XCrawl actor for basic scan
-4. Create PDF report template
+2. ✅ Build simple URL submission form
+3. ✅ Wire to XCrawl actor for basic scan
+4. ✅ Create PDF report template
 5. Set up email delivery
+6. Add payment integration
+7. Deploy to production domain

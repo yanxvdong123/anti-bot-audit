@@ -5,6 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anti-Bot Audit - Is Your Website Protected Against Bots?</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional form-specific styles */
+        .form-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-box .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-box label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-box input[type="email"],
+        .form-box input[type="url"] {
+            width: 100%;
+        }
+
+        .form-box .submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        .form-box .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .form-success {
+            background: #00ff0011;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 24px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success h3 {
+            color: var(--accent);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .form-success p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .form-error {
+            background: #ff444411;
+            border: 1px solid #ff4444;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+            color: #ff4444;
+            font-size: 14px;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+    </style>
 </head>
 <body>
     <!-- Hero Section -->
@@ -109,9 +186,24 @@
     <section id="scan-form" class="scan-form">
         <div class="container">
             <h2>Free Bot Scan</h2>
-            <form class="form-box">
-                <input type="url" placeholder="https://yourwebsite.com" required>
-                <button type="submit">Start Scan</button>
+
+            <div id="form-success" class="form-success">
+                <h3>✅ Scan Submitted!</h3>
+                <p>We'll send your bot scan results to your email within 24 hours.</p>
+            </div>
+
+            <div id="form-error" class="form-error"></div>
+
+            <form id="scanForm" class="form-box">
+                <div class="input-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="url">Website URL</label>
+                    <input type="url" id="url" name="url" placeholder="https://yourwebsite.com" required>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Start Free Scan</button>
             </form>
         </div>
     </section>
@@ -166,5 +258,53 @@
             <p class="powered-by">Powered by <a href="https://xcrawl.com" target="_blank">XCrawl</a></p>
         </div>
     </footer>
+
+    <script>
+        const form = document.getElementById('scanForm');
+        const successDiv = document.getElementById('form-success');
+        const errorDiv = document.getElementById('form-error');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const url = document.getElementById('url').value.trim();
+
+            // Basic client-side validation
+            if (!email || !url) return;
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            errorDiv.classList.remove('show');
+            successDiv.classList.remove('show');
+
+            try {
+                const res = await fetch('/api/submit-scan', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, url })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    form.style.display = 'none';
+                    successDiv.classList.add('show');
+                } else {
+                    errorDiv.textContent = data.error || 'Something went wrong. Please try again.';
+                    errorDiv.classList.add('show');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Start Free Scan';
+                }
+            } catch (err) {
+                errorDiv.textContent = 'Network error. Please check your connection and try again.';
+                errorDiv.classList.add('show');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Start Free Scan';
+            }
+        });
+    </script>
 </body>
 </html>
