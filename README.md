@@ -56,6 +56,8 @@ Post in:
 
 **URL:** anti-bot-audit.xcrawl.com (or xcrawl.com/anti-bot-audit)
 
+**Deployed URL:** TBD — See [DEPLOY.md](DEPLOY.md) for manual deployment instructions
+
 **Headline:** Is Your Website Protected Against Bots?
 
 **Subheadline:** Most companies don't know how easy it is to scrape their data — until it happens.
