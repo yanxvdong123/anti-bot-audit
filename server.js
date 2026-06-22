@@ -37,6 +37,17 @@ db.exec(`
     )
 `);
 
+db.exec(`
+    CREATE TABLE IF NOT EXISTS events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        type TEXT,
+        path TEXT,
+        ref TEXT,
+        ua TEXT,
+        created_at TEXT DEFAULT (datetime('now'))
+    )
+`);
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -133,6 +144,28 @@ app.get('/api/report/:leadId', async (req, res) => {
     const auditResult = JSON.parse(lead.audit_result);
     const html = generateReport(auditResult);
     res.type('html').send(html);
+});
+
+/**
+ * POST /api/track  +  GET /api/admin/stats  (first-party analytics)
+ */
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'aba-admin-2026';
+app.post('/api/track', (req, res) => {
+    try {
+        const { type, path: p, ref } = req.body || {};
+        db.prepare('INSERT INTO events (type, path, ref, ua) VALUES (?, ?, ?, ?)').run(
+            (type || 'pageview').slice(0, 40), (p || '/').slice(0, 200),
+            (ref || '').slice(0, 200), (req.headers['user-agent'] || '').slice(0, 200)
+        );
+        res.json({ ok: true });
+    } catch (e) { res.json({ ok: false }); }
+});
+app.get('/api/admin/stats', (req, res) => {
+    if (req.query.token !== ADMIN_TOKEN) return res.status(401).json({ error: 'unauthorized' });
+    const leads = db.prepare('SELECT * FROM leads ORDER BY submitted_at DESC').all();
+    const views = db.prepare("SELECT COUNT(*) AS n FROM events WHERE type='pageview'").get().n;
+    const clicks = db.prepare("SELECT COUNT(*) AS n FROM events WHERE type='cta_click'").get().n;
+    res.json({ totalLeads: leads.length, totalPageviews: views, ctaClicks: clicks, leads });
 });
 
 /**

@@ -260,6 +260,15 @@
     </footer>
 
     <script>
+        function track(type){
+          try{ fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({type:type,path:location.pathname,ref:document.referrer})}); }catch(e){}
+        }
+        track('pageview');
+        document.querySelectorAll('.cta-button,.plan-button').forEach(function(a){
+          a.addEventListener('click',function(){ track('cta_click'); });
+        });
+
         const form = document.getElementById('scanForm');
         const successDiv = document.getElementById('form-success');
         const errorDiv = document.getElementById('form-error');
@@ -290,6 +299,7 @@
                 const data = await res.json();
 
                 if (res.ok) {
+                    track('lead');
                     form.style.display = 'none';
                     successDiv.classList.add('show');
                 } else {
